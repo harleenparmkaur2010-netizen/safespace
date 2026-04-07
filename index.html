@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SafeSpace</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+    textarea {
+      width: 300px;
+      height: 100px;
+      border-radius: 10px;
+      padding: 10px;
+      border: none;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      background: #38bdf8;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .post {
+      background: #1e293b;
+      margin: 10px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🌙 SafeSpace</h1>
+  <p>Share how you feel. Someone out there understands.</p>
+
+  <textarea id="message" placeholder="Write how you feel..."></textarea><br>
+  <button onclick="postMessage()">Share</button>
+
+  <div id="posts"></div>
+
+  <script>
+    function postMessage() {
+      let message = document.getElementById("message").value;
+
+      if (message.trim() === "") return;
+
+      let post = document.createElement("div");
+      post.className = "post";
+      post.innerText = message;
+
+      document.getElementById("posts").prepend(post);
+
+      document.getElementById("message").value = "";
+    }
+  </script>
+
+</body>
+</html>
